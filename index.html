@@ -1,1 +1,147 @@
-<h1>TST</h1>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Satbyte | Security Research & Docs</title>
+    <style>
+        :root {
+            --bg-color: #0d1117;
+            --card-bg: #161b22;
+            --text-main: #c9d1d9;
+            --text-dim: #8b949e;
+            --accent: #79ffad;
+            --border: #30363d;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            border-bottom: 1px solid var(--border);
+            padding: 2rem 1rem;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        h1 { color: #fff; margin-bottom: 0.5rem; }
+        .subtitle { color: var(--text-dim); font-size: 0.9rem; }
+
+        /* Tabs Logic */
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 2rem;
+        }
+
+        .tab-link {
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            border: none;
+            background: none;
+            color: var(--text-dim);
+            font-size: 1rem;
+            border-bottom: 2px solid transparent;
+            transition: 0.3s;
+        }
+
+        .tab-link:hover { color: #fff; }
+        .tab-link.active {
+            color: var(--accent);
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        /* Post/Doc Styling */
+        .item-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            transition: transform 0.2s;
+        }
+
+        .item-card:hover { border-color: var(--text-dim); }
+        .item-card h3 { margin-top: 0; color: var(--accent); }
+        .tag {
+            font-size: 0.75rem;
+            background: #23863644;
+            color: var(--accent);
+            padding: 2px 8px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Satbyte</h1>
+    <div class="subtitle">Security Research • Low-level Dev • Malware Analysis</div>
+</header>
+
+<div class="container">
+    <div class="tabs">
+        <button class="tab-link active" onclick="openTab(event, 'research')">Sec Research</button>
+        <button class="tab-link" onclick="openTab(event, 'docs')">Doc</button>
+    </div>
+
+    <div id="research" class="tab-content active">
+        <div class="item-card">
+            <h3>Direct Syscalls vs EDR Hooks</h3>
+            <p>Исследование техник обхода хуков через кастомный загрузчик на Rust.</p>
+            <span class="tag">Windows</span> <span class="tag">Evasion</span>
+        </div>
+        <div class="item-card">
+            <h3>PEB Walking in C</h3>
+            <p>Поиск адресов функций без использования таблицы импорта (IAT).</p>
+            <span class="tag">MalDev</span>
+        </div>
+    </div>
+
+    <div id="docs" class="tab-content">
+        <div class="item-card">
+            <h3>GitGhost C2 - Documentation</h3>
+            <p>Руководство по развертыванию инфраструктуры и настройке XOR-шифрования трафика.</p>
+            <a href="#" style="color: var(--text-dim);">Читать далее →</a>
+        </div>
+        <div class="item-card">
+            <h3>HomeLab Setup</h3>
+            <p>Конфигурация Proxmox и сетевых сегментов для безопасного анализа малвари.</p>
+            <span class="tag">Infra</span>
+        </div>
+    </div>
+</div>
+
+<script>
+    function openTab(evt, tabName) {
+        var i, tabcontent, tablinks;
+        tabcontent = document.getElementsByClassName("tab-content");
+        for (i = 0; i < tabcontent.length; i++) {
+            tabcontent[i].classList.remove("active");
+        }
+        tablinks = document.getElementsByClassName("tab-link");
+        for (i = 0; i < tablinks.length; i++) {
+            tablinks[i].classList.remove("active");
+        }
+        document.getElementById(tabName).classList.add("active");
+        evt.currentTarget.classList.add("active");
+    }
+</script>
+
+</body>
+</html>
