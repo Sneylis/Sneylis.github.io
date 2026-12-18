@@ -36,3 +36,17 @@ td,th{padding:10px;border:1px solid #555;text-align:left}
 section{filter:grayscale(1);font-size:16px}
 button{cursor:pointer}
 @media(max-width:650px){main{margin-top:10px}header{font-size:12px;padding:22px 0}header>div{width:65%}header img{width:31%;margin:0}header small,nav,nav small{font-size:12px}nav{gap:0}nav a{padding:10px 5px}article,.row{font-size:16px}.row{padding:14px 2px;gap:10px}article h1{font-size:26px}article ul,article ol{padding-left:22px}article .ds-grid{grid-template-columns:1fr}}
+
+.series{margin-top:24px}
+.series summary{display:flex;align-items:center;gap:12px;cursor:pointer;padding:14px 10px;list-style:none}
+.series summary::-webkit-details-marker{display:none}
+.series summary:hover,.series summary:focus-visible{background:#292929;color:#fff}
+.series summary:before{content:">";font:bold 22px monospace;color:#aaa}
+.series[open] summary:before{transform:rotate(90deg)}
+.series h2{font-size:clamp(16px,4.8vw,23px);margin:0}
+.series small{flex-shrink:0;margin-left:auto}
+@media(prefers-reduced-motion:no-preference){
+  .series summary:before{transition:transform .2s}
+  .series[open] .chapters{animation:reveal .23s ease-out}
+  @keyframes reveal{from{opacity:0;transform:translateY(-10px)}}
+}
