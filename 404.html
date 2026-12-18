@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>404 / Satbyte</title>
+<link rel="stylesheet" href="/assets/site.css">
+<script>
+  // Keep old GitHub Pages bookmarks working after the directory migration.
+  const path = location.pathname;
+  const chapter = path.match(/^\/llm-([1-4])\.html$/);
+  const target = chapter ? '/articles/LLM/chapter-' + chapter[1] + '/' :
+    path === '/docs.html' ? '/docs/' :
+    path === '/research.html' ? '/security-research/' : null;
+  if (target) location.replace(target + location.search + location.hash);
+</script>
+<main><h1>404 — Страница не найдена</h1><a href="/">← Satbyte / Статьи</a></main>
+</html>
