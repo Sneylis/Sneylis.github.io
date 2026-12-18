@@ -1,0 +1,38 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;--background-primary:#222;--background-secondary:#333;--background-modifier-border:#555;--text-muted:#aaa;--text-accent:#eee;accent-color:#ddd}
+body{margin:0;background:#1c1c1c;color:#dadada;font:16px/1.6 Consolas,monospace}
+main{width:min(940px,92%);margin:36px auto}
+a{color:inherit;text-decoration:none}
+header,nav,footer,.row{display:flex;align-items:center;justify-content:space-between}
+header{padding:22px 0 42px;position:relative;color:#bbb}
+header:after{content:"";position:absolute;inset:0 0 18px 52%;background:radial-gradient(#555 1px,transparent 1px) 0 0/9px 9px;mask-image:linear-gradient(90deg,transparent,#000);z-index:-1}
+header img{width:23%;margin-right:6%;filter:grayscale(1);mix-blend-mode:lighten}
+header h1{width:min(380px,52vw);margin:20px 0;color:#eee;line-height:0}
+small,footer,b{color:#aaa;font:14px/1.6 Consolas,monospace}
+header small:after{content:"▋";margin-left:6px}
+nav{justify-content:flex-start;border-block:1px solid #666;gap:6px;flex-wrap:wrap}
+nav a{padding:10px 18px}
+nav small{margin-left:auto}
+.active,nav a:hover{background:#dadada;color:#1c1c1c}
+main>h2{font-size:23px;margin:38px 0 18px}
+main>h2:before{content:"> ";color:#999}
+.row{padding:17px 12px;border-top:1px dashed #555;gap:26px;font-size:18px}
+.row span{flex:1;font-weight:bold}
+.row small{display:block;margin-top:3px}
+em{font:22px monospace}
+.row:hover{background:#292929;color:white}
+footer{border-top:1px solid #555;padding-top:20px;margin-top:32px}
+footer a:hover,article a{text-decoration:underline;text-underline-offset:4px}
+article{max-width:780px;margin:50px auto;font:18px/1.72 system-ui,sans-serif;overflow-wrap:anywhere}
+article :is(h1,h2,h3,h4){font-family:Consolas,monospace;line-height:1.24;margin-top:1.7em}
+article h1:first-of-type{margin-top:12px}
+article img,article svg{display:block;max-width:100%;height:auto;margin:28px auto}
+pre,.scroll{overflow:auto}
+pre,code,blockquote{background:#252525}
+pre,blockquote{padding:16px;margin:24px 0;border-left:3px solid #888}
+code{font:15px/1.6 Consolas,monospace}
+table{border-collapse:collapse;font-size:16px}
+td,th{padding:10px;border:1px solid #555;text-align:left}
+section{filter:grayscale(1);font-size:16px}
+button{cursor:pointer}
+@media(max-width:650px){main{margin-top:10px}header{font-size:12px;padding:22px 0}header>div{width:65%}header img{width:31%;margin:0}header small,nav,nav small{font-size:12px}nav{gap:0}nav a{padding:10px 5px}article,.row{font-size:16px}.row{padding:14px 2px;gap:10px}article h1{font-size:26px}article ul,article ol{padding-left:22px}article .ds-grid{grid-template-columns:1fr}}
